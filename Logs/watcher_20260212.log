@@ -1,0 +1,15 @@
+[2026-02-12 19:00:35] Filesystem watcher initialized
+[2026-02-12 19:00:35] Starting watcher loop (checking every 5s)
+[2026-02-12 19:00:35] Press Ctrl+C to stop
+[2026-02-12 19:00:35] Processing new file: test_task.md
+[2026-02-12 19:00:35] Copied to Needs_Action: test_task.md
+[2026-02-12 19:00:35] Created metadata file: test_task.md.meta.md
+[2026-02-12 19:00:35] Successfully processed: test_task.md
+[2026-02-12 19:10:50] Processing new file: demo.txt
+[2026-02-12 19:10:50] Copied to Needs_Action: demo.txt
+[2026-02-12 19:10:50] Created metadata file: demo.txt.meta.md
+[2026-02-12 19:10:50] Successfully processed: demo.txt
+[2026-02-12 19:21:25] Processing new file: kinza.txt
+[2026-02-12 19:21:25] Copied to Needs_Action: kinza.txt
+[2026-02-12 19:21:25] Created metadata file: kinza.txt.meta.md
+[2026-02-12 19:21:25] Successfully processed: kinza.txt
