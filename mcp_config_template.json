@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "E:\\hackthon_0\\AI_Employee_Vault"
+      ],
+      "description": "Filesystem access for AI Employee Vault"
+    },
+    "email-server-placeholder": {
+      "command": "node",
+      "args": [
+        "E:\\hackthon_0\\AI_Employee_Vault\\Scripts\\email_server_mock.js"
+      ],
+      "env": {
+        "DRY_RUN": "true",
+        "LOG_ONLY": "true"
+      },
+      "description": "Email server placeholder (dry-run mode only - no real emails sent)"
+    }
+  }
+}

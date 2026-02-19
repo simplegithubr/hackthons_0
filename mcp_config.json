@@ -1,0 +1,41 @@
+{
+  "mcpServers": {
+    "gmail": {
+      "command": "python",
+      "args": ["Scripts/gmail_watcher.py"],
+      "env": {
+        "GMAIL_CLIENT_SECRET": "Scripts/credentials.json",
+        "GMAIL_TOKEN_FILE": "token.json"
+      }
+    },
+    "linkedin": {
+      "command": "python",
+      "args": ["Scripts/linkedin_poster.py"],
+      "env": {
+        "LINKEDIN_ACCESS_TOKEN": "YOUR_LINKEDIN_ACCESS_TOKEN_HERE"
+      }
+    }
+  },
+  "settings": {
+    "human_approval": true,
+    "auto_post_linkedin": false,
+    "email_check_interval": 300,
+    "sensitive_keywords": [
+      "password",
+      "secret",
+      "confidential",
+      "private",
+      "api_key",
+      "token",
+      "credential"
+    ]
+  },
+  "vault_config": {
+    "inbox_path": "Inbox",
+    "needs_action_path": "Needs_Action",
+    "needs_approval_path": "Needs_Approval",
+    "done_path": "Done",
+    "plans_path": "Plans",
+    "logs_path": "Logs"
+  }
+}

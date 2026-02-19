@@ -1,0 +1,11 @@
+# AI Employee Vault - Python Dependencies
+
+# Scheduling library for periodic tasks
+schedule>=1.2.0
+
+# Standard library modules (included with Python)
+# - pathlib
+# - datetime
+# - shutil
+# - os
+# - time
