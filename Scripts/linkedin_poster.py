@@ -5,14 +5,28 @@ Generates and posts business updates to LinkedIn.
 """
 
 import os
+import json
 from datetime import datetime
 from pathlib import Path
+
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    print("python-dotenv not installed. Run: pip install python-dotenv")
+
+try:
+    import requests
+    REQUESTS_AVAILABLE = True
+except ImportError:
+    REQUESTS_AVAILABLE = False
+    print("requests library not installed. Run: pip install requests")
 
 
 class LinkedInPoster:
     """Generates and posts business updates to LinkedIn."""
 
-    def __init__(self, vault_path, access_token=None):
+    def __init__(self, vault_path, access_token=None, person_urn=None):
         """Initialize LinkedIn poster."""
         self.vault_path = Path(vault_path)
         self.needs_action_path = self.vault_path / "Needs_Action"
@@ -25,11 +39,28 @@ class LinkedInPoster:
         # Initialize log file
         self.log_file = self.logs_path / f"linkedin_poster_{datetime.now().strftime('%Y%m%d')}.log"
 
-        # LinkedIn API setup (placeholder)
-        self.access_token = access_token
-        self.api_configured = False
+        # Load LinkedIn API credentials from environment
+        if access_token is None:
+            access_token = os.getenv('LINKEDIN_ACCESS_TOKEN')
+        if person_urn is None:
+            person_urn = os.getenv('LINKEDIN_PERSON_URN')
 
-        self.log("LinkedIn poster initialized (API not yet configured)")
+        self.access_token = access_token
+        self.person_urn = person_urn
+        self.api_configured = bool(self.access_token and self.person_urn and REQUESTS_AVAILABLE)
+
+        # Debug logging
+        self.log("=== LinkedIn API Configuration Debug ===")
+        self.log(f"Token detected: {bool(self.access_token)}")
+        self.log(f"URN detected: {bool(self.person_urn)}")
+        self.log(f"Requests library available: {REQUESTS_AVAILABLE}")
+        self.log(f"API configured: {self.api_configured}")
+        self.log("=" * 40)
+
+        if self.api_configured:
+            self.log("LinkedIn poster initialized - REAL MODE ENABLED")
+        else:
+            self.log("LinkedIn poster initialized - DRY RUN MODE (missing credentials)")
 
     def log(self, message):
         """Write log entry with timestamp."""
@@ -75,15 +106,49 @@ class LinkedInPoster:
 
             if not self.api_configured:
                 self.log("LinkedIn API not configured - cannot post")
+                self.log("Please set LINKEDIN_ACCESS_TOKEN and LINKEDIN_PERSON_URN in .env file")
                 return False
 
-            # TODO: Implement actual LinkedIn API posting
-            # import requests
-            # headers = {'Authorization': f'Bearer {self.access_token}'}
-            # response = requests.post('https://api.linkedin.com/v2/ugcPosts', ...)
+            # Prepare the post payload
+            post_data = {
+                "author": self.person_urn,
+                "lifecycleState": "PUBLISHED",
+                "specificContent": {
+                    "com.linkedin.ugc.ShareContent": {
+                        "shareCommentary": {
+                            "text": content
+                        },
+                        "shareMediaCategory": "NONE"
+                    }
+                },
+                "visibility": {
+                    "com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC"
+                }
+            }
 
-            self.log("LinkedIn API posting not yet implemented")
-            return False
+            # Make API request
+            headers = {
+                'Authorization': f'Bearer {self.access_token}',
+                'Content-Type': 'application/json',
+                'X-Restli-Protocol-Version': '2.0.0'
+            }
+
+            self.log("Posting to LinkedIn API...")
+            response = requests.post(
+                'https://api.linkedin.com/v2/ugcPosts',
+                headers=headers,
+                json=post_data,
+                timeout=30
+            )
+
+            if response.status_code == 201:
+                post_id = response.json().get('id', 'unknown')
+                self.log(f"Successfully posted to LinkedIn! Post ID: {post_id}")
+                return True
+            else:
+                self.log(f"Failed to post to LinkedIn. Status: {response.status_code}")
+                self.log(f"Response: {response.text}")
+                return False
 
         except Exception as e:
             self.log(f"Error posting to LinkedIn: {e}")
@@ -128,18 +193,27 @@ class LinkedInPoster:
 
 def main():
     """Main entry point."""
+    import sys
+
     script_dir = Path(__file__).parent
     vault_path = script_dir.parent
 
     print("AI Employee LinkedIn Poster")
     print(f"Vault: {vault_path}")
     print("-" * 50)
-    print("NOTE: LinkedIn API not yet configured")
-    print("Running in DRY RUN mode")
-    print("-" * 50)
 
     poster = LinkedInPoster(vault_path)
-    poster.process_tasks_for_posting(dry_run=True)
+
+    # Determine if we should run in dry_run mode
+    dry_run = not poster.api_configured
+
+    # Check if custom text was provided as command-line argument
+    if len(sys.argv) > 1:
+        custom_text = " ".join(sys.argv[1:])
+        poster.log(f"Posting custom text: {custom_text}")
+        poster.post_to_linkedin(custom_text, dry_run=dry_run)
+    else:
+        poster.process_tasks_for_posting(dry_run=dry_run)
 
 
 if __name__ == "__main__":

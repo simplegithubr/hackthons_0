@@ -12,7 +12,7 @@
       "command": "python",
       "args": ["Scripts/linkedin_poster.py"],
       "env": {
-        "LINKEDIN_ACCESS_TOKEN": "YOUR_LINKEDIN_ACCESS_TOKEN_HERE"
+        "LINKEDIN_ACCESS_TOKEN": "AQVbxmjUJY-_-UDottnARa9cVB3SddbOEIB90kT8B4AplnyIEPaATab6CKOVfFqFk-9VIgbZYDYtjddxpoVHunA39_FOrlx0fKOOz59DAMk1M9FxVoa0SAXq6Etk5oWdGj3_pVQKS_aU0xXKdqSbsJ9MpjpgP4_la2pGPn69pdPQPH5Tp-6GE5gQ47DU9sqwrJvSFGUulR-8ny7DaumHrxsWEiDIn90ZOEXiO-Zw9k7ZdyxgIVv7dsp6sWUWHxVxQktxhKR6VRuK4KEdJaK11HoH21PzkojZfXt1iWxlitgOCbu3P25Y8SozlMs90FrIyDtCF8zCEK8AB9SCPlqQgZwPXjsVjA"
       }
     }
   },
